@@ -9,7 +9,7 @@ const concepts = {
     ["Colab 2 · From movie-review counts to embeddings",
       "A bag-of-words vector has one entry per vocabulary word. Its entries count occurrences, so two reviews with the same counts get the same vector even if their order differs. The IMDb sentiment exercise uses this representation to connect words with review labels.",
       "An embedding assigns each word a dense vector. In fill-in-the-blank training, useful vectors help predict the missing word from context. The loss rewards the model for assigning probability to the correct target. Changing the objective changes which patterns the representations learn.",
-      "Cross-entropy for one target = −log p(correct token)"],
+      ["Cross-entropy for one target = −log p(correct token)", "\\mathcal L=-\\log p(y)", "ℒ is the loss for one target, y is the correct token, p(y) is the probability the model assigns it, and log is the natural logarithm."]],
     ["What word analogies show",
       "Analogies investigate whether a vector difference can capture a relationship. Given A is to B as C is to what, the exercise searches near the vector for B − A + C. Nearness can be measured by cosine similarity, the dot product divided by the two vector lengths.",
       "An analogy result is a pattern in the learned representation. It depends on the data and neighborhood used in the search."]
@@ -18,15 +18,15 @@ const concepts = {
     ["Combining a variable number of words",
       "A sentence can have any number of tokens. Averaging their embeddings gives a fixed-size vector, which makes it simple to pass sentences of different lengths to one classifier. The average is unchanged when the sentence is reordered.",
       "The notebook then adds one vector at a time with identity transitions. If each transition preserves the previous state as-is, the result is still just a sum. A loop alone does not make that sum sensitive to order.",
-      "Mean sentence vector = (e₁ + e₂ + … + eₜ) / t"],
+      ["Mean sentence vector = (e₁ + e₂ + … + eₜ) / t", "\\bar e=\\frac{1}{T}\\sum_{t=1}^{T} e_t", "ē is the average embedding, eₜ is the embedding at position t, T is the number of tokens, and Σ adds the embeddings."]],
     ["Learning how a state changes",
       "A learned transition transforms the previous state before adding information from the current word. Earlier and later words can therefore have different effects on the final state. The same update is reused at every step, so the model can process longer and shorter sequences with the same parameters.",
       "A typical recurrent layer adds a nonlinearity after combining the current input and the previous state. The notebook develops this idea through simpler transition-matrix examples.",
-      "Typical RNN update: hₜ = tanh(Wₕhₜ₋₁ + Wₓxₜ + b)"],
+      ["Typical RNN update: hₜ = tanh(Wₕhₜ₋₁ + Wₓxₜ + b)", "h_t=\\tanh(W_h h_{t-1}+W_x x_t+b)", "t is the current step, hₜ and hₜ₋₁ are the current and previous hidden states, and xₜ is the current input vector. Wₕ and Wₓ are learned weight matrices, b is a bias, and tanh squashes each value to between −1 and 1."]],
     ["Backpropagation through time",
       "The forward pass produces a sequence of states. During training, prediction errors propagate backward through those state transitions, so an earlier word can affect a later loss. Because the transitions share weights, contributions from several steps update the same parameters.",
       "The small bAbI demonstration lets you inspect predictions and perplexity. Perplexity exponentiates average negative log-likelihood. Lower is better when comparing models on the same prediction task, tokenization, and evaluation data.",
-      "Perplexity = exp(mean negative log-likelihood)"]
+      ["Perplexity = exp(mean negative log-likelihood)", "\\mathrm{PPL}=\\exp\\!\\left(-\\frac{1}{T}\\sum_{t=1}^{T}\\log p_t\\right)", "PPL is perplexity, T is the number of evaluated tokens, and pₜ is the probability of the correct token at position t. Σ adds the log probabilities, and exp raises e to the given power."]]
   ],
   3: [
     ["Following one detail through a sequence",
@@ -40,13 +40,13 @@ const concepts = {
     ["LSTM · A separate cell state",
       "The forget gate f decides how much previous cell memory to keep. The input gate i controls how much candidate memory enters the cell. The output gate o controls how much of the updated memory appears in the hidden state. The multiplication symbol ⊙ means multiplying matching entries.",
       "An additive route through the cell state can preserve information if the forget gate remains near one. The hidden state is the exposed representation, and the cell state is the longer-lived memory.",
-      "cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ     ·     hₜ = oₜ ⊙ tanh(cₜ)"],
+      ["cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ c̃ₜ     ·     hₜ = oₜ ⊙ tanh(cₜ)", "\\begin{aligned}c_t&=f_t\\odot c_{t-1}+i_t\\odot\\tilde c_t\\\\h_t&=o_t\\odot\\tanh(c_t)\\end{aligned}", "At step t, cₜ is the new cell memory, cₜ₋₁ is the previous memory, and c̃ₜ is the candidate memory. fₜ, iₜ and oₜ are the forget, input and output gates. hₜ is the hidden state, ⊙ multiplies matching entries, and tanh squashes each value to between −1 and 1."]],
     ["GRU · Updating one state",
       "The reset gate controls how much of the old state goes into the candidate calculation. The update gate mixes that candidate with the previous state. A GRU keeps a single hidden state and has fewer gates than an LSTM.",
       "A performance comparison depends on the task, its sequence lengths and the training settings. The prediction examples help judge whether each model kept the relevant detail."],
     ["Classical attention",
       "A sequence-to-sequence decoder can compare its current state with several encoder states. The resulting weights create a context vector for the output step. Each step can use a different mixture, which reduces the dependence on a single fixed source vector.",
-      "", "Context = Σᵢ αᵢhᵢ, where α is normalized over source positions"]
+      "", ["Context = Σᵢ αᵢhᵢ, where α is normalized over source positions", "\\mathbf c=\\sum_{i=1}^{N}\\alpha_i\\mathbf h_i", "c is the context vector for one decoder step, hᵢ is the encoder state at source position i, and N is the number of source positions. The attention weights αᵢ across those positions add to one."]]
   ],
   5: [
     ["From reading in order to comparing positions",
@@ -61,7 +61,7 @@ const concepts = {
     ["Queries, keys and values",
       "The notebook starts with token and position embeddings, then projects them into Q, K and V. Think of a query as what a position is looking for, a key as what another position can match against, and a value as what it can contribute.",
       "Each query takes a dot product with every key. Dividing by the square root of the key width limits the size of the scores. Row-wise softmax turns each row into weights that add to one, and multiplying by V yields the weighted mixture.",
-      "Attention(Q, K, V) = softmax(QKᵀ / √dₖ) V"],
+      ["Attention(Q, K, V) = softmax(QKᵀ / √dₖ) V", "\\operatorname{Attention}(Q,K,V)=\\operatorname{softmax}\\!\\left(\\frac{QK^{\\mathsf T}}{\\sqrt{d_k}}\\right)V", "Q, K and V are the query, key and value matrices. Kᵀ is the transpose of K, and dₖ is each key’s width. Softmax normalizes each row of scores into weights that add to one."]],
     ["Building a full block",
       "Several attention heads compute different mixtures in parallel. The block combines their results, uses residual connections to carry information forward, and normalizes activations. The feed-forward network then transforms each position independently.",
       "The Colab’s small matrices make it possible to trace one result by hand. Our project uses mT5, whose position mechanism and block details differ from this teaching example."],
@@ -73,11 +73,11 @@ const concepts = {
     ["One class for the entire text",
       "The emotion dataset attaches one label to each document. After tokenization, the encoder makes contextual representations. A classification head maps a sequence representation to one score, or logit, per label.",
       "Padding lets examples of different lengths share a batch, and the attention mask identifies which positions are real. Truncation can hide a decisive phrase. Fine-tuning updates the classification head and the trainable encoder weights.",
-      "Class probabilities = softmax(class logits)"],
+      ["Class probabilities = softmax(class logits)", "p_i=\\frac{e^{z_i}}{\\sum_{j=1}^{C}e^{z_j}}", "pᵢ is the probability of class i, zᵢ is its raw score, and C is the number of classes. The denominator adds the exponentiated scores for all classes j, using e as the base of the natural logarithm."]],
     ["Reading scores and errors",
       "A confusion matrix shows which true labels become which predictions. Precision asks how many items assigned to a class are correct. Recall asks how many items from that class were found. Macro F1 averages the F1 of each class equally, so a frequent label cannot dominate the average by itself.",
       "The Colab checks repeated text across splits and separates model selection from final testing. The project carries that practice into summarization with a broader duplicate audit across full articles.",
-      "F1 = 2 × precision × recall / (precision + recall)"]
+      ["F1 = 2 × precision × recall / (precision + recall)", "F_1=\\frac{2PR}{P+R}", "F₁ combines precision P and recall R. Precision is the fraction of predictions for the class that are correct, and recall is the fraction of true items in the class that are found. If both are zero, F₁ is taken as zero."]]
   ],
   9: [
     ["Entity spans and IOB2",
@@ -98,17 +98,17 @@ const concepts = {
     ["Training and decoding use different inputs",
       "T5 fine-tuning prepares source token IDs separately from target summary IDs. During training it predicts reference tokens one position at a time in the loss calculation. During generation it predicts from its own output prefix. An end marker may stop generation before the cap.",
       "For the project, beam search kept four candidate prefixes under the same scoring rules. A higher cap merely permits additional tokens. We measured the achieved length separately.",
-      "P(y | x) = ∏ₜ P(yₜ | y₍₁:ₜ₋₁₎, x)"],
+      ["P(y | x) = ∏ₜ P(yₜ | y₍₁:ₜ₋₁₎, x)", "P(y\\mid x)=\\prod_{t=1}^{T}P(y_t\\mid y_{<t},x)", "x is the article, y is the output sequence, T is its token count, and yₜ is the token at step t. y₍<t₎ means the earlier output tokens. The vertical bar means “given,” and ∏ multiplies the successive conditional probabilities."]],
     ["What ROUGE measures",
       "ROUGE-1 counts matching units, and ROUGE-2 counts matching adjacent pairs. ROUGE-L uses the longest common subsequence, which preserves order and can skip words. For a given overlap count, precision divides by the candidate count and recall divides by the reference count. The project reports their F1 multiplied by 100.",
       "The Colab also explores ROUGE-Lsum, which can depend on how summaries are split into sentences. In the IndoSum experiment I used ROUGE-L. The source review answered a separate question: does the article support each retained claim?",
-      "Overlap F1 = 2 × overlap / (candidate count + reference count)"]
+      ["Overlap F1 = 2 × overlap / (candidate count + reference count)", "F_1=\\frac{2M}{C+R}", "M is the match count for the chosen ROUGE variant. C and R are the number of scoring units in the candidate and reference. For ROUGE-L, M is the longest common subsequence length and C and R count tokens."]]
   ],
   11: [
     ["Finding a span or writing an answer",
       "In extractive question answering, the model receives a question and a context. It assigns start and end scores to token positions. A valid span respects the boundary order and comes from the context. The SubjQA exercises give a way to inspect where a span starts and ends.",
       "Generative QA conditions a decoder on the question and the provided context. It can express an answer in different words, but those words may go beyond the evidence.",
-      "Span score(i, j) = start score(i) + end score(j), with i ≤ j"],
+      ["Span score(i, j) = start score(i) + end score(j), with i ≤ j", "s(i,j)=a_i+b_j,\\qquad i\\le j", "i and j are the start and end token positions. aᵢ and bⱼ are their respective model scores, and s(i,j) is the combined score. The inequality keeps the end from falling before the start."]],
     ["Adding a retriever",
       "A retriever searches a collection for documents likely to help. The notebook indexes document representations, runs a query, and passes selected results to a reader or generator. In RAG the retrieved text becomes part of what the generator can use.",
       "Exact match checks whether a normalized answer matches a reference. Token F1 gives credit for partial overlap. Recall@k measures whether the expected evidence is found among the top k retrieved results. Checking these stages separately helps locate failures.",
@@ -118,7 +118,7 @@ const concepts = {
     ["Checking the full split before sampling",
       "Each five-word shingle is a sliding sequence of five consecutive words. Jaccard similarity compares unique shingles shared by two articles with all unique shingles in either article. Repeated IDs and exact normalized text are checked separately.",
       "The audit reports pairs and removals separately because several pair matches can belong to the same group. Keeping the test copy of a duplicate keeps that article out of training without moving it to a new split.",
-      "J(A, B) = |A ∩ B| / |A ∪ B|"],
+      ["J(A, B) = |A ∩ B| / |A ∪ B|", "J(A,B)=\\frac{|A\\cap B|}{|A\\cup B|}", "A and B are the sets of distinct five-word shingles from the two articles. ∩ keeps shingles shared by both sets, ∪ combines the sets, and the bars count their elements. J is the resulting similarity."]],
     ["Three lengths with different purposes",
       "The input cap governs how much source text the systems can see. The target cap governs how much of a training reference contributes to the learning task. The decoding caps only limit how many new tokens may be generated at evaluation time.",
       "Keeping those limits distinct helped me explain why training on targets capped at 160 does not prevent testing a 320-token generation cap."]
@@ -130,7 +130,7 @@ const concepts = {
     ["Comparing conditions on the same articles",
       "Each of the 300 test articles has a prediction under every tested condition. That makes comparisons paired. The bootstrap draws articles with replacement and recomputes mean score differences while keeping each article’s system outputs together.",
       "The interval describes how the results vary when resampling the tested articles. Different training seeds or folds would require additional runs.",
-      "Mean paired difference = (Σᵢ (score Aᵢ − score Bᵢ)) / n"]
+      ["Mean paired difference = (Σᵢ (score Aᵢ − score Bᵢ)) / n", "\\bar\\Delta=\\frac{1}{n}\\sum_{i=1}^{n}(A_i-B_i)", "Aᵢ and Bᵢ are the two conditions’ scores on the same article i, and n is the number of articles included. Σ adds the differences, and Δ̄ is their mean."]]
   ],
   14: [
     ["Coverage, factual support and repetition",

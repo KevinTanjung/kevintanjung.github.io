@@ -21,9 +21,16 @@ weeks.forEach(([title, group], index) => {
   navigation.insertAdjacentHTML("beforeend", `<a href="#week-${index + 1}" aria-label="${index === 7 ? title : `Week ${index + 1}. ${title}`}"><span>${String(index + 1).padStart(2,"0")}</span><strong>${title}</strong></a>`);
 });
 
+function formulaBlock([fallback, latex, symbols]) {
+  const rendered = window.katex
+    ? window.katex.renderToString(latex, { displayMode: true, output: "htmlAndMathml" })
+    : fallback;
+  return `<div class="formula">${rendered}</div><p class="formula-symbols">${symbols}</p>`;
+}
+
 function chapterDetails(number) {
   return (concepts[number] ?? []).map(([heading, first, second, formula, steps]) => {
-    const notation = formula ? `<p class="formula">${formula}</p>` : "";
+    const notation = formula ? formulaBlock(formula) : "";
     const flow = steps ? `<ol class="concept-flow" aria-label="${heading}">${steps.map(step => `<li>${step}</li>`).join("")}</ol>` : "";
     return `<section class="concept"><h3>${heading}</h3><p>${first}</p>${second ? `<p>${second}</p>` : ""}${notation}${flow}</section>`;
   }).join("");
@@ -46,7 +53,7 @@ function showWeek() {
     <tr><th scope="row">320</th><td>67.88</td><td>126.93</td></tr></tbody>
   </table><p class="lab">Project references · <a href="https://github.com/kata-ai/indosum">IndoSum</a> · <a href="https://huggingface.co/google/mt5-small">mT5-small</a></p>` : "";
   if (number === 8) {
-    page.setAttribute("aria-label", "Week 8");
+    page.setAttribute("aria-label", "Midterm");
     page.removeAttribute("aria-labelledby");
   } else {
     page.removeAttribute("aria-label");

@@ -27,7 +27,7 @@ const weeks = [
 "Text classification assigns a label to an entire input. The notebook connects tokenization and fine-tuning with per-class evaluation, a confusion matrix and checks for repeated text across splits. The notebook uses an emotion dataset, so each example has one label for the whole text. Follow an example from tokenization through the prediction head, then use the per-class results to see which labels the model tends to confuse.",
 "If most examples are positive, a classifier can appear accurate while missing the minority class. The confusion matrix reveals which decisions went wrong.",
 "The same lesson shaped the project. I fixed train, validation and test roles before training and reported different measures instead of treating one average as the whole result."],
-["Week 8","Tasks"],
+["Midterm","Tasks"],
 ["Finding names in running text","Tasks","Multilingual Named Entity Recognition",
 "The NER notebook uses WikiANN and IOB2 labeling. B starts an entity, I continues it and O marks outside text. Subword tokenization creates an alignment problem because one labeled word can become several pieces. Entity-level scoring checks the entire span and its type. The lab aligns WikiANN word labels with subword pieces before training its token classifier. It also compares error patterns and cross-language transfer, so a correct-looking token score is only part of the story.",
 "In “Real Madrid signed Toni Kroos,” the two-word organization and person each form one entity. A partial match can be wrong even when most individual tags are correct.",
