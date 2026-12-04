@@ -45,7 +45,7 @@ function showWeek() {
     if (index === number - 1) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  const diagram = sketch ? `<figure><img src="sketches/${sketch}.svg" alt="${diagramLabels[sketch]}" width="480" height="250"></figure>` : "";
+  const diagram = sketch ? `<figure><img src="sketches/${sketch}.svg?rev=4" alt="${diagramLabels[sketch]}" width="480" height="250"></figure>` : "";
   const results = number === 15 ? `<table><caption>Final test run on 300 articles</caption>
     <thead><tr><th scope="col">mT5 output cap</th><th scope="col">ROUGE-L</th><th scope="col">Mean output tokens</th></tr></thead>
     <tbody><tr><th scope="row">80</th><td>59.40</td><td>79.78</td></tr>
