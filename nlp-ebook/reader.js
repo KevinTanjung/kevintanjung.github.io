@@ -45,13 +45,13 @@ function showWeek() {
     if (index === number - 1) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  const diagram = sketch ? `<figure><img src="sketches/${sketch}.svg?rev=4" alt="${diagramLabels[sketch]}" width="480" height="250"></figure>` : "";
-  const results = number === 15 ? `<table><caption>Final test run on 300 articles</caption>
+  const diagram = sketch ? `<figure><img src="sketches/${sketch}.svg?rev=6" alt="${diagramLabels[sketch]}" width="480" height="250"></figure>` : "";
+  const results = number === 15 ? `<table><caption>Final Test Run on 300 Articles</caption>
     <thead><tr><th scope="col">mT5 output cap</th><th scope="col">ROUGE-L</th><th scope="col">Mean output tokens</th></tr></thead>
     <tbody><tr><th scope="row">80</th><td>59.40</td><td>79.78</td></tr>
     <tr><th scope="row">160</th><td>67.99</td><td>126.48</td></tr>
     <tr><th scope="row">320</th><td>67.88</td><td>126.93</td></tr></tbody>
-  </table><p class="lab">Project references · <a href="https://github.com/kata-ai/indosum">IndoSum</a> · <a href="https://huggingface.co/google/mt5-small">mT5-small</a></p>` : "";
+  </table><p class="lab">Project References · <a href="https://github.com/kata-ai/indosum">IndoSum</a> · <a href="https://huggingface.co/google/mt5-small">mT5-small</a></p>` : "";
   if (number === 8) {
     page.setAttribute("aria-label", "Midterm");
     page.removeAttribute("aria-labelledby");
@@ -59,7 +59,7 @@ function showWeek() {
     page.removeAttribute("aria-label");
     page.setAttribute("aria-labelledby", "chapter");
   }
-  page.innerHTML = number === 8 ? "" : `<div class="reading"><a id="week-${number}" tabindex="-1"></a><p class="eyebrow">Week ${String(number).padStart(2,"0")} · ${date} · ${group}</p><h2 id="chapter">${title}</h2><p class="lab">${lab}</p><p>${lesson}</p>${chapterDetails(number)}${diagram}${results}<section class="reflection"><h3>What I took into the project</h3><p>${reflection}</p></section><div class="pager">${number > 1 ? `<a href="#week-${number - 1}">← Previous week</a>` : "<span></span>"}${number < weeks.length ? `<a href="#week-${number + 1}">Next week →</a>` : '<a href="#week-1">Back to week 1 ↑</a>'}</div></div>`;
+  page.innerHTML = number === 8 ? "" : `<div class="reading"><a id="week-${number}" tabindex="-1"></a><p class="eyebrow">Week ${String(number).padStart(2,"0")} · ${date} · ${group}</p><h2 id="chapter">${title}</h2><p class="lab">${lab}</p><p>${lesson}</p>${chapterDetails(number)}${diagram}${results}<section class="reflection"><h3>What I Took into the Project</h3><p>${reflection}</p></section><div class="pager">${number > 1 ? `<a href="#week-${number - 1}">← Previous week</a>` : "<span></span>"}${number < weeks.length ? `<a href="#week-${number + 1}">Next week →</a>` : '<a href="#week-1">Back to week 1 ↑</a>'}</div></div>`;
   if (location.hash) document.querySelector("#notebook").scrollIntoView();
   const active = navigation.querySelector('[aria-current="page"]');
   if (navigation.scrollWidth > navigation.clientWidth) navigation.scrollLeft = active.offsetLeft - navigation.offsetLeft;

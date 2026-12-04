@@ -1,7 +1,7 @@
 const illustrations = {
-  "Queries, keys and values": `
+  "Queries, Keys and Values": `
     <figure class="lesson-figure">
-      <figcaption><strong>Follow one attention query</strong>
+      <figcaption><strong>Follow One Attention Query</strong>
         Each source position gets a scaled score for the same query. Softmax turns those three scores into weights. This illustration uses one number per value vector to keep the arithmetic visible.
       </figcaption>
       <div class="attention-grid">
@@ -26,9 +26,9 @@ const illustrations = {
       </div>
       <p>Exponentiating 0, ln 2, and 0 gives 1, 2, and 1. Dividing each by their sum, 4, gives the weights above. The weighted output is <strong>0.5 + 3 + 0.5 = 4</strong>. A different query can assign different weights to these same source positions.</p>
     </figure>`,
-  "What ROUGE measures": `
+  "What ROUGE Measures": `
     <figure class="lesson-figure">
-      <figcaption><strong>ROUGE-1 and ROUGE-2 count different matches</strong>
+      <figcaption><strong>ROUGE-1 and ROUGE-2 Count Different Matches</strong>
         Use the same reference and candidate for both scores. Highlighted words match as unigrams.
       </figcaption>
       <dl class="token-lines">
@@ -39,7 +39,7 @@ const illustrations = {
       <p><strong>ROUGE-2.</strong> The reference pairs are “the team,” “team won,” and “won today.” The candidate pairs are “team won,” “won the,” and “the match.” Only “team won” appears in both lists, so precision and recall are both 1/3. F1 is <strong>0.33</strong> when rounded.</p>
     </figure>
     <figure class="lesson-figure">
-      <figcaption><strong>ROUGE-L preserves order</strong>
+      <figcaption><strong>ROUGE-L Preserves Order</strong>
         With the same texts, the longest shared subsequence is “team won.”
       </figcaption>
       <dl class="token-lines">
