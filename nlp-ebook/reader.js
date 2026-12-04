@@ -32,7 +32,7 @@ function chapterDetails(number) {
   return (concepts[number] ?? []).map(([heading, first, second, formula, steps]) => {
     const notation = formula ? formulaBlock(formula) : "";
     const flow = steps ? `<ol class="concept-flow" aria-label="${heading}">${steps.map(step => `<li>${step}</li>`).join("")}</ol>` : "";
-    return `<section class="concept"><h3>${heading}</h3><p>${first}</p>${second ? `<p>${second}</p>` : ""}${notation}${flow}</section>`;
+    return `<section class="concept"><h3>${heading}</h3><p>${first}</p>${second ? `<p>${second}</p>` : ""}${notation}${flow}${illustrations[heading] ?? ""}</section>`;
   }).join("");
 }
 
